@@ -1,6 +1,10 @@
 import { food_list, assets } from "../assets/assets";
+import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const FoodItems = () => {
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   return (
     <section className="py-10 px-6">
       <h2 className="text-2xl font-bold mb-6 text-center">Popular Items</h2>
@@ -25,10 +29,10 @@ const FoodItems = () => {
             </div>
 
             <p className="text-red-500 font-bold mt-1">${item.price}</p>
-            <button className="mt-2 w-full bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+            <button onClick={() => { addToCart(item); navigate("/cart"); }} className="mt-2 w-full bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
               Buy Now
             </button>
-            <button className="mt-2 w-full bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
+            <button onClick={() => addToCart(item)} className="mt-2 w-full bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600">
               Add to Cart
             </button>
           </div>

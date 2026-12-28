@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { menu_list, food_list } from "../assets/assets";
+import { useCart } from "../context/CartContext";
 
 const Menu = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const { addToCart } = useCart();
 
   // Filter foods based on active category
   const filteredFoods =
@@ -66,7 +68,7 @@ const Menu = () => {
               <span className="text-red-500 font-bold text-lg">
                 ${food.price}
               </span>
-              <button className="bg-red-500 text-white px-3 py-1 rounded-full hover:bg-red-600 transition text-sm">
+              <button onClick={() => addToCart(food)} className="bg-red-500 text-white px-3 py-1 rounded-full hover:bg-red-600 transition text-sm">
                 Add to Cart
               </button>
             </div>

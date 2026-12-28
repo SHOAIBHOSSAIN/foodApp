@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { assets } from "../assets/assets";
+import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { items } = useCart();
+  const cartCount = items.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <nav className="w-full bg-white shadow-md fixed top-0 left-0 z-50">
@@ -49,6 +52,14 @@ const Navbar = () => {
               Contact
             </Link>
           </li>
+          <li>
+            <Link
+              to="/track-order"
+              className="hover:text-red-500 cursor-pointer transition"
+            >
+              Track Order
+            </Link>
+          </li>
         </ul>
 
         {/* Icons + Button + Hamburger */}
@@ -58,17 +69,24 @@ const Navbar = () => {
             alt="Search"
             className="h-6 cursor-pointer hover:scale-110 transition"
           />
-          <img
-            src={assets.basket_icon}
-            alt="Cart"
-            className="h-6 cursor-pointer hover:scale-110 transition"
-          />
+          <Link to="/cart" aria-label={`Cart, ${cartCount} items`} className="relative">
+            <img
+              src={assets.basket_icon}
+              alt="Cart"
+              className="h-6 cursor-pointer hover:scale-110 transition"
+            />
+            {cartCount > 0 && (
+              <span className="absolute -right-2 -top-2 min-w-5 rounded-full bg-red-500 px-1 text-center text-xs font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </Link>
 
           {/* Desktop Button */}
-          <button className="hidden md:inline-block relative px-5 py-2.5 overflow-hidden rounded-full group bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold">
+          <Link to="/signin" className="hidden md:inline-block relative px-5 py-2.5 overflow-hidden rounded-full group bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold">
             <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-300 ease-out group-hover:translate-x-full"></span>
             <span className="relative">Sign in</span>
-          </button>
+          </Link>
 
           {/* Hamburger / Cross Icon */}
           <button
@@ -127,11 +145,29 @@ const Navbar = () => {
           >
             Contact
           </Link>
+          <Link
+            to="/track-order"
+            onClick={() => setMenuOpen(false)}
+            className="hover:text-red-500 cursor-pointer text-2xl"
+          >
+            Track Order
+          </Link>
+          <Link
+            to="/signin"
+            onClick={() => setMenuOpen(false)}
+            className="hover:text-red-500 cursor-pointer text-2xl"
+          >
+            Sign in
+          </Link>
 
-          <button className="relative px-8 py-3 overflow-hidden rounded-full group bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold mt-4">
+          <Link
+            to="/menu"
+            onClick={() => setMenuOpen(false)}
+            className="relative px-8 py-3 overflow-hidden rounded-full group bg-gradient-to-r from-red-500 to-orange-500 text-white font-semibold mt-4"
+          >
             <span className="absolute inset-0 bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-300 ease-out group-hover:translate-x-full"></span>
             <span className="relative">Order Now</span>
-          </button>
+          </Link>
         </div>
       </div>
 
